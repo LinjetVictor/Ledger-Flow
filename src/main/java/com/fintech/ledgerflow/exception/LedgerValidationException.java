@@ -1,4 +1,4 @@
-package com.example.app.exception;
+package com.fintech.ledgerflow.exception;
 
 public class LedgerValidationException extends RuntimeException {
     public LedgerValidationException(String message) {

@@ -1,4 +1,4 @@
-package com.example.app.exception;
+package com.fintech.ledgerflow.exception;
 
 public class ResourceNotFoundException extends RuntimeException {
 
