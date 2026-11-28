@@ -1,4 +1,4 @@
-package com.example.app.repository;
+package com.fintech.ledgerflow.repository;
 
 import com.example.app.entity.Posting;
 import org.springframework.data.jpa.repository.JpaRepository;

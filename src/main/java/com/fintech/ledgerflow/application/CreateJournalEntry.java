@@ -1,4 +1,4 @@
-package com.example.app.application;
+package com.fintech.ledgerflow.application;
 
 public class CreateJournalEntry  {
     String idempotencyKey;

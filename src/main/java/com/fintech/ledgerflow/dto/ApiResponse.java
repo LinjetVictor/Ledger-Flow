@@ -1,4 +1,4 @@
-package com.example.app.dto;
+package com.fintech.ledgerflow.dto;
 
 import java.time.Instant;
 

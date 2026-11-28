@@ -1,4 +1,4 @@
-package com.example.app.entity;
+package com.fintech.ledgerflow.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;

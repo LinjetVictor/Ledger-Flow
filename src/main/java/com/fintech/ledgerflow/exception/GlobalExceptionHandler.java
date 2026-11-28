@@ -1,4 +1,4 @@
-package com.example.app.exception;
+package com.fintech.ledgerflow.exception;
 
 import com.example.app.dto.ApiResponse;
 import java.time.Instant;
@@ -17,8 +17,8 @@ public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
-    @ExceptionHandler(ResourceNotFoundException.class)
-    public ResponseEntity<ApiResponse<Void>> handleNotFound(ResourceNotFoundException ex) {
+    @ExceptionHandler(com.example.app.exception.ResourceNotFoundException.class)
+    public ResponseEntity<ApiResponse<Void>> handleNotFound(com.example.app.exception.ResourceNotFoundException ex) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ApiResponse.error(ex.getMessage()));
     }
 

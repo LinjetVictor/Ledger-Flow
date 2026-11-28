@@ -1,4 +1,4 @@
-package com.example.app.repository;
+package com.fintech.ledgerflow.repository;
 
 import com.example.app.entity.JournalEntry;
 import org.hibernate.validator.constraints.UUID;
