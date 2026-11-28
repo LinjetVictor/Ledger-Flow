@@ -1,7 +1,9 @@
 package com.fintech.ledgerflow.application;
 
-public class CreateJournalEntry  {
-    String idempotencyKey;
-    String journalEntry;
-    String account;
+import java.util.List;
+
+public record CreateJournalEntry(
+        String idempotencyKey,
+        String description,
+        List<PostingRequest> postings) {
 }

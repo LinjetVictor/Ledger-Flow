@@ -14,11 +14,11 @@ public class Posting {
     private UUID id;
     private UUID journalEntryId;
     private UUID accountId;
-    private String amount;
+    private long amount;
 
     protected Posting() {}
 
-    public Posting(UUID id, UUID journalEntryId, UUID accountId, String amount) {
+    public Posting(UUID id, UUID journalEntryId, UUID accountId, long amount) {
         this.id = id;
         this.journalEntryId = journalEntryId;
         this.accountId = accountId;

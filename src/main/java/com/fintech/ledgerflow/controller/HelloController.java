@@ -1,7 +1,7 @@
 package com.fintech.ledgerflow.controller;
 
-import com.example.app.dto.ApiResponse;
-import com.example.app.service.HelloService;
+import com.fintech.ledgerflow.dto.ApiResponse;
+import com.fintech.ledgerflow.service.HelloService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
