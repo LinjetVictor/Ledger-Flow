@@ -1,32 +1,12 @@
 spring:
   application:
-    name: ledgerflow
-  datasource:
-    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/ledgerflow}
-    username: ${DATABASE_USERNAME:postgres}
-    password: ${DATABASE_PASSWORD:24875985}
   jpa:
-    hibernate:
-      ddl-auto: validate
     open-in-view: false
-  flyway:
-    enabled: true
-
-ledger:
-  settlement:
-    clearing-account-code: MPESA_CLEARING
-    receipts-account-code: CUSTOMER_RECEIPTS
 
 server:
-  error:
-    include-message: never
 
 management:
   endpoints:
     web:
       exposure:
         include: health,info
-  endpoint:
-    health:
-      probes:
-        enabled: true

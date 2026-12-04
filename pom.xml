@@ -7,14 +7,10 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.5.0</version>
         <relativePath/>
     </parent>
 
-    <groupId>com.ledgerflow</groupId>
-    <artifactId>ledgerflow</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>LedgerFlow</name>
     <description>Resilient mobile-money payment ledger and reconciliation service</description>
 
     <properties>
@@ -32,11 +28,9 @@
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-data-jpa</artifactId>
         </dependency>
         <dependency>
             <groupId>org.flywaydb</groupId>
