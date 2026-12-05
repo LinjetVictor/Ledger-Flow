@@ -34,3 +34,4 @@ public interface PaymentRepository extends JpaRepository<Payment, UUID> {
             """)
     List<Payment> findSucceededByPhoneAndCreatedAtBetween(String phoneNumber, Instant from, Instant to);
 }
+

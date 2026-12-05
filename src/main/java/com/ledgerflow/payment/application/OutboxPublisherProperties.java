@@ -14,3 +14,4 @@ public record OutboxPublisherProperties(int batchSize, Duration leaseDuration) {
         }
     }
 }
+

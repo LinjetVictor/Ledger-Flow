@@ -21,3 +21,4 @@ class OutboxClaimService {
         return events.claimUnpublished(workerId, now, lockedUntil, batchSize);
     }
 }
+

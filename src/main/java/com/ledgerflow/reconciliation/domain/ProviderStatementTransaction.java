@@ -9,7 +9,8 @@ import java.util.UUID;
 @Entity
 @Table(name = "provider_statement_transactions")
 public class ProviderStatementTransaction {
-    @Id private UUID id;
+    @Id
+    private UUID id;
     private String providerTransactionId;
     private long amountMinor;
     private String phoneNumber;
