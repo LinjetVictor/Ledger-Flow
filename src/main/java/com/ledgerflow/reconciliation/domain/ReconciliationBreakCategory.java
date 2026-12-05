@@ -6,5 +6,4 @@ public enum ReconciliationBreakCategory {
     AMOUNT_MISMATCH,
     DUPLICATE,
     TIMING_DIFFERENCE
-
 }

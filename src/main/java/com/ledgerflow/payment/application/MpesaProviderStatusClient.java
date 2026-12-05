@@ -154,4 +154,3 @@ public class MpesaProviderStatusClient implements ProviderStatusClient {
     private record AccessToken(String value, Instant expiresAt) { }
     private record StatusQuery(String merchantReference) { }
 }
-

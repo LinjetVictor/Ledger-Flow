@@ -1,8 +1,9 @@
 package com.ledgerflow.payment.application;
 
+import java.time.Duration;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
-import java.time.Duration;
+/** Configuration for a synchronous M-Pesa/Daraja-style status-query gateway. */
 @ConfigurationProperties("provider.mobile-money")
 public record MobileMoneyProviderProperties(
         boolean enabled,

@@ -62,6 +62,7 @@ public class Payment {
     public long getAmountMinor() {
         return amountMinor;
     }
+
     public String getMerchantReference() {
         return merchantReference;
     }

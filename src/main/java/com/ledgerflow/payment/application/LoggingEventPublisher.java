@@ -18,4 +18,3 @@ class LoggingEventPublisher implements EventPublisher {
                 event.getAggregateType(), event.getAggregateId());
     }
 }
-
