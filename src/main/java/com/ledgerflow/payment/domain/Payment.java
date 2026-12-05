@@ -7,6 +7,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
+import java.time.Instant;
 import java.util.UUID;
 
 @Entity
@@ -22,6 +23,7 @@ public class Payment {
     private PaymentStatus status;
     @Version
     private long version;
+    private Instant createdAt;
 
     protected Payment() {
     }
@@ -59,5 +61,13 @@ public class Payment {
 
     public long getAmountMinor() {
         return amountMinor;
+    }
+
+    public String getMerchantReference() {
+        return merchantReference;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
     }
 }

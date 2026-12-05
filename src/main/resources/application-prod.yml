@@ -11,3 +11,13 @@ spring:
 logging:
   level:
     root: INFO
+
+provider:
+  callback-auth:
+    enabled: true
+    hmac-secret: ${PROVIDER_CALLBACK_HMAC_SECRET}
+  mobile-money:
+    enabled: true
+    base-url: ${MOBILE_MONEY_PROVIDER_BASE_URL}
+    consumer-key: ${MOBILE_MONEY_PROVIDER_CONSUMER_KEY}
+    consumer-secret: ${MOBILE_MONEY_PROVIDER_CONSUMER_SECRET}

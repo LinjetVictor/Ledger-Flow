@@ -10,7 +10,13 @@ import java.util.UUID;
 public class ProviderCallbackInbox {
     @Id
     private UUID id;
+    private String providerTransactionId;
+    private UUID paymentId;
 
     protected ProviderCallbackInbox() {
+    }
+
+    public UUID getPaymentId() {
+        return paymentId;
     }
 }

@@ -17,6 +17,41 @@ ledger:
     clearing-account-code: MPESA_CLEARING
     receipts-account-code: CUSTOMER_RECEIPTS
 
+payment:
+  recovery:
+    enabled: true
+    pending-threshold: PT15M
+    fixed-delay: PT5M
+
+outbox:
+  publisher:
+    enabled: true
+    fixed-delay: PT10S
+    batch-size: 50
+    lease-duration: PT1M
+
+reconciliation:
+  missing-provider-enabled: true
+  match-window: PT2H
+  provider-statement-grace-period: PT24H
+  missing-provider-fixed-delay: PT1H
+
+provider:
+  callback-auth:
+    # Enable in production only after setting PROVIDER_CALLBACK_HMAC_SECRET.
+    enabled: ${PROVIDER_CALLBACK_AUTH_ENABLED:false}
+    hmac-secret: ${PROVIDER_CALLBACK_HMAC_SECRET:}
+    replay-window: PT5M
+  mobile-money:
+    enabled: ${MOBILE_MONEY_PROVIDER_ENABLED:false}
+    base-url: ${MOBILE_MONEY_PROVIDER_BASE_URL:http://localhost:8089}
+    consumer-key: ${MOBILE_MONEY_PROVIDER_CONSUMER_KEY:}
+    consumer-secret: ${MOBILE_MONEY_PROVIDER_CONSUMER_SECRET:}
+    oauth-path: /oauth/v1/generate?grant_type=client_credentials
+    transaction-status-path: /transaction-status
+    connect-timeout: PT3S
+    read-timeout: PT10S
+
 server:
   error:
     include-message: never
@@ -25,7 +60,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info
+        include: health,info,metrics
   endpoint:
     health:
       probes:

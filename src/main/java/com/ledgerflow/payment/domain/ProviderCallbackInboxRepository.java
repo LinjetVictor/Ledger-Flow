@@ -1,12 +1,15 @@
 package com.ledgerflow.payment.domain;
 
 import java.util.UUID;
+import java.util.Optional;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.Repository;
 import org.springframework.data.repository.query.Param;
 
 public interface ProviderCallbackInboxRepository extends Repository<ProviderCallbackInbox, UUID> {
+
+    Optional<ProviderCallbackInbox> findByProviderTransactionId(String providerTransactionId);
 
     @Modifying
     @Query(value = """
