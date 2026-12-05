@@ -20,4 +20,10 @@ public class PaymentService {
         payment.markPending();
         return payments.save(payment).getId();
     }
+
+    @Transactional(readOnly = true)
+    public Payment get(UUID paymentId) {
+        return payments.findById(paymentId)
+                .orElseThrow(() -> new PaymentNotFoundException("Payment %s does not exist".formatted(paymentId)));
+    }
 }

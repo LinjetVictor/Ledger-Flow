@@ -6,6 +6,8 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Version;
 import java.time.Instant;
 import java.util.UUID;
@@ -24,6 +26,7 @@ public class Payment {
     @Version
     private long version;
     private Instant createdAt;
+    private Instant updatedAt;
 
     protected Payment() {
     }
@@ -34,6 +37,20 @@ public class Payment {
         this.amountMinor = amountMinor;
         this.phoneNumber = phoneNumber;
         this.status = PaymentStatus.INITIATED;
+    }
+
+    @PrePersist
+    void initializeTimestamps() {
+        Instant now = Instant.now();
+        if (createdAt == null) {
+            createdAt = now;
+        }
+        updatedAt = now;
+    }
+
+    @PreUpdate
+    void updateTimestamp() {
+        updatedAt = Instant.now();
     }
 
     public void markPending() {
