@@ -20,6 +20,16 @@ Its core path is intentionally financial-first: a provider-confirmed payment bec
 - [Project layout](#project-layout)
 - [Remaining roadmap](#remaining-roadmap)
 
+## Live payment-flow verification
+
+The core flow has been verified locally against PostgreSQL:
+
+```text
+Create PENDING payment -> receive SUCCEEDED callback -> one journal entry -> two postings -> balance zero
+```
+
+The same provider callback returns `DUPLICATE` when resent and produces no additional settlement. Failed callbacks transition the payment to `FAILED` without a journal entry. See [LIVE_TESTING.md](LIVE_TESTING.md) for copy-ready PowerShell commands and SQL assertions covering successful, duplicate, failed, timed-out, and out-of-order callback cases.
+
 ## Architecture
 
 ```text
@@ -75,6 +85,8 @@ The components are separated by reliability boundary: callback receipt, payment 
 - `ProviderStatusClient` provides the integration boundary for an authoritative provider status lookup.
 - Terminal provider results are routed through the same callback pipeline, retaining inbox, state-machine, ledger, and outbox guarantees.
 - Recovery attempts are persisted as resolved, still pending, provider unavailable, or error.
+
+The opt-in `MpesaProviderStatusClient` implements an M-Pesa/Daraja-style provider gateway with OAuth token caching, configurable base URL and endpoint paths, connect/read timeouts, correlation IDs, and common status mapping. Validate its request and response mapping against the exact provider contract before production use.
 
 ### Transactional outbox
 
@@ -152,13 +164,13 @@ Run the service:
 mvn spring-boot:run
 ```
 
-Flyway applies schema migrations automatically. Check health:
+Flyway applies schema migrations automatically, including V6 which creates the default settlement accounts. Check health:
 
 ```powershell
 Invoke-RestMethod http://localhost:8080/actuator/health
 ```
 
-Seed the `accounts` table with account codes `MPESA_CLEARING` and `CUSTOMER_RECEIPTS` before accepting successful callbacks, or configure different codes under `ledger.settlement`.
+V6 creates `MPESA_CLEARING` and `CUSTOMER_RECEIPTS`. If settlement account codes are changed under `ledger.settlement`, seed replacement accounts through a controlled migration before accepting successful callbacks.
 
 ## Configuration
 
@@ -204,6 +216,22 @@ Returns `201 Created`:
   "status": "PENDING"
 }
 ```
+
+### Get payment status
+
+`GET /api/v1/payments/{paymentId}`
+
+Example response:
+
+```json
+{
+  "id": "7fc2f465-c2f3-40bf-89d3-277d0e7a08f2",
+  "status": "SUCCEEDED",
+  "amountMinor": 1500
+}
+```
+
+An unknown payment returns `404 Not Found` as an RFC 7807 problem response.
 
 ### Provider callback
 
@@ -294,6 +322,7 @@ Flyway migrations live in `src/main/resources/db/migration`.
 | `V3__create_payment_recovery_attempts.sql` | Recovery audit trail |
 | `V4__add_outbox_delivery_leases.sql` | Outbox worker ownership and leases |
 | `V5__create_reconciliation_tables.sql` | Provider statements and reconciliation breaks |
+| `V6__seed_default_settlement_accounts.sql` | Default M-Pesa clearing and customer-receipts accounts |
 
 Run migrations with a controlled owner/migration role. In production, grant the application role only the minimum privileges it requires; validate this explicitly during deployment.
 
@@ -378,7 +407,7 @@ The core reliability path is implemented. These remain before a production launc
 - Implement reversal workflows, accounting periods, close controls, and account/journal-search reporting APIs.
 - Finalize dedicated production roles, grants, and migration-role separation.
 
-### Production readiness and quality
+### Production readines
 
 - Add Spring Security for internal users and administration APIs.
 - Add JSON structured logging, distributed tracing, dashboards, alert rules, and SLOs.
@@ -386,7 +415,3 @@ The core reliability path is implemented. These remain before a production launc
 - Add API rate limiting, body-size limits, backup/restore runbooks, and disaster-recovery drills.
 - Execute Testcontainers tests in CI with Docker available.
 - Add true concurrent callback/multi-worker outbox integration tests, property-based out-of-order event tests, and hot-account performance benchmarks.
-
-## License
-
-No license has been selected. Add an explicit license before distributing the project or accepting external contributions.
