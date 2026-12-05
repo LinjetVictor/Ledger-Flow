@@ -3,8 +3,8 @@ spring:
     name: ledgerflow
   datasource:
     url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/ledgerflow}
-    username: ${DATABASE_USERNAME:ledgerflow}
-    password: ${DATABASE_PASSWORD:ledgerflow}
+    username: ${DATABASE_USERNAME:DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD:DATABASE_PASSWORD}
   jpa:
     hibernate:
       ddl-auto: validate
