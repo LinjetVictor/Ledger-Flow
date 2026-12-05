@@ -2,6 +2,7 @@ package com.ledgerflow.shared.api;
 
 import com.ledgerflow.ledger.application.LedgerValidationException;
 import com.ledgerflow.payment.api.InvalidProviderCallbackSignatureException;
+import com.ledgerflow.payment.application.PaymentNotFoundException;
 import jakarta.validation.ConstraintViolationException;
 import java.net.URI;
 import org.springframework.http.HttpStatus;
@@ -25,6 +26,11 @@ public class ApiExceptionHandler {
     @ExceptionHandler(LedgerValidationException.class)
     ProblemDetail invalidLedgerEntry(LedgerValidationException exception) {
         return problem(HttpStatus.UNPROCESSABLE_ENTITY, "Ledger entry rejected", exception.getMessage());
+    }
+
+    @ExceptionHandler(PaymentNotFoundException.class)
+    ProblemDetail paymentNotFound(PaymentNotFoundException exception) {
+        return problem(HttpStatus.NOT_FOUND, "Payment not found", exception.getMessage());
     }
 
     private ProblemDetail problem(HttpStatus status, String title, String detail) {
